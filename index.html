@@ -263,7 +263,7 @@ textarea.field-input{resize:none;height:88px;line-height:1.6;}
       <!-- Footer: brand only, centred, no right-side block -->
       <div class="p-footer">
         <div class="p-footer-brand">
-        <div class="p-footer-tag">World Allergy Week 2026 (21/June - 27/June)</div>
+        <div class="p-footer-tag">World Allergy Week 2026</div>
       </div>
 
     </div><!-- /posterInner -->
@@ -413,7 +413,7 @@ function generatePoster() {
 /* ══════ DOWNLOAD ══════ */
 function downloadPoster() {
   const btn = document.getElementById('btnDownload');
-  btn.textContent = '⏳ Generating…'; btn.disabled = true;
+  btn.textContent = '21/June - 27/June'; btn.disabled = true;
 
   /* redraw selfie at full res before capturing */
   drawSelfieCanvas(photoDataUrl, () => {
