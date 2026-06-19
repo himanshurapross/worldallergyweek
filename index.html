@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>World Allergy Week — LCZ Pledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Open Sans',sans-serif;background:#F7F9FF;color:#1C1C2E;min-height:100vh;overflow-x:hidden;}
+
+/* ── HERO ── */
+.hero{background:#fff;padding:28px 20px 24px;text-align:center;border-bottom:3px solid #F0F0F0;}
+.hero-week{font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#9B1C2E;margin-bottom:14px;}
+.hero-brands{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;}
+.brand-lcz{font-family:'Montserrat',sans-serif;font-weight:900;font-size:48px;color:#9B1C2E;line-height:1;letter-spacing:-1px;}
+.brand-sep{color:#CCC;font-size:30px;font-weight:300;}
+.brand-mont{font-family:'Montserrat',sans-serif;font-weight:900;font-size:48px;line-height:1;letter-spacing:-1px;}
+.brand-mont .b-lcz{color:#1A3A8F;}
+.brand-mont .b-dash{color:#999;font-weight:400;}
+.brand-mont .b-mont{color:#E5006A;}
+.hero-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;color:#1C1C2E;letter-spacing:.3px;line-height:1.25;margin-bottom:6px;}
+.hero-sub{font-size:12px;color:#777;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+
+/* ── SECTION ── */
+.section{padding:18px 16px 0;}
+
+/* ── PLEDGE BOX ── */
+.pledge-box{background:linear-gradient(135deg,#9B1C2E,#1A3A8F);border-radius:18px;padding:20px 22px;text-align:center;margin-bottom:18px;box-shadow:0 6px 22px rgba(155,28,46,.22);}
+.pledge-icon{font-size:26px;margin-bottom:8px;}
+.pledge-text{font-family:'Montserrat',sans-serif;font-weight:600;font-size:13.5px;color:#fff;line-height:1.75;font-style:italic;}
+
+/* ── FORM CARD ── */
+.form-card{background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 3px 16px rgba(0,0,0,.07);margin-bottom:16px;}
+.form-card h2{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;color:#1C1C2E;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.step-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;background:#9B1C2E;color:#fff;padding:3px 10px;border-radius:8px;text-transform:uppercase;}
+.field-label{font-size:11px;font-weight:700;letter-spacing:.8px;color:#888;text-transform:uppercase;margin-bottom:6px;display:block;}
+.field-input{width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid #E8E8E8;font-size:15px;font-family:'Open Sans',sans-serif;color:#1C1C2E;background:#FAFAFA;outline:none;transition:border .2s;-webkit-appearance:none;margin-bottom:14px;}
+.field-input:focus{border-color:#9B1C2E;background:#fff;}
+textarea.field-input{resize:none;height:88px;line-height:1.6;}
+
+/* ── SIGNATURE ── */
+.sig-outer{border-radius:14px;overflow:hidden;border:2px dashed #1A3A8F;background:#F8F9FF;margin-bottom:10px;position:relative;touch-action:none;}
+#sigCanvas{display:block;width:100%;touch-action:none;}
+.sig-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;color:#B0B8D4;pointer-events:none;font-family:'Montserrat',sans-serif;font-weight:600;text-align:center;transition:opacity .25s;}
+.btn-clear{background:none;border:1.5px solid #E0E0E0;color:#888;border-radius:8px;font-size:12px;font-family:'Montserrat',sans-serif;font-weight:600;padding:7px 14px;cursor:pointer;margin-bottom:4px;}
+
+/* ── SELFIE PREVIEW (form) ── */
+.selfie-row{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.selfie-circle{width:100px;height:100px;border-radius:50%;overflow:hidden;border:4px solid #9B1C2E;box-shadow:0 4px 16px rgba(155,28,46,.22);background:#F3F4F6;display:flex;align-items:center;justify-content:center;font-size:38px;flex-shrink:0;}
+.selfie-circle img{width:100%;height:100%;object-fit:cover;display:none;}
+.selfie-btn{background:linear-gradient(135deg,#9B1C2E,#E5006A);color:#fff;border:none;border-radius:12px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;padding:12px 22px;cursor:pointer;}
+#photoInput{display:none;}
+
+/* ── CTA ── */
+.btn-generate{width:100%;padding:17px;margin-top:4px;margin-bottom:20px;background:linear-gradient(135deg,#9B1C2E 0%,#1A3A8F 100%);color:#fff;border:none;border-radius:15px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px;box-shadow:0 6px 20px rgba(155,28,46,.3);cursor:pointer;}
+
+/* ══════════════ POSTER ══════════════ */
+#posterWrap{display:none;padding:16px 16px 0;}
+.poster-outer{max-width:360px;margin:0 auto;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden;}
+
+/* posterInner = exactly what gets screenshot */
+#posterInner{
+  width:360px;
+  background:#FFFFFF;
+  padding:24px 20px 20px;
+  font-family:'Montserrat',sans-serif;
+  text-align:center;
+  position:relative;
+}
+
+.p-accent-bar{height:6px;background:linear-gradient(90deg,#9B1C2E 0%,#1A3A8F 50%,#E5006A 100%);margin:-24px -20px 20px;}
+.p-waw{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9B1C2E;border:1.5px solid #9B1C2E;display:inline-block;padding:4px 12px;border-radius:14px;margin-bottom:14px;}
+
+.p-brands{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+.p-lcz-word{font-family:'Montserrat',sans-serif;font-weight:900;font-size:36px;color:#9B1C2E;line-height:1;letter-spacing:-1px;}
+.p-sep{color:#CCC;font-size:22px;font-weight:300;}
+.p-mont-word{font-family:'Montserrat',sans-serif;font-weight:900;font-size:36px;line-height:1;letter-spacing:-1px;}
+.p-mont-word .pm-lcz{color:#1A3A8F;}
+.p-mont-word .pm-dash{color:#BBB;font-weight:400;}
+.p-mont-word .pm-mont{color:#E5006A;}
+.p-headline{font-size:13px;font-weight:700;color:#444;letter-spacing:.5px;margin-bottom:16px;text-transform:uppercase;}
+
+/* Selfie: rendered via canvas into this img — NEVER stretches */
+.p-selfie-ring{
+  width:116px;height:116px;border-radius:50%;
+  background:linear-gradient(135deg,#9B1C2E,#E5006A);
+  padding:4px;margin:0 auto 14px;
+  box-shadow:0 6px 20px rgba(155,28,46,.28);
+  display:flex;align-items:center;justify-content:center;
+}
+/* The canvas-drawn circle image — square canvas, circle visible */
+#pSelfieCanvas{
+  /* width/height set by JS at 3x resolution — CSS only controls display size */
+  width:108px;height:108px;
+  border-radius:50%;
+  border:3px solid #fff;
+  display:block;
+  background:#F0F0F0;
+  image-rendering:auto;
+}
+
+.p-name{font-weight:900;font-size:18px;color:#1C1C2E;margin-bottom:3px;}
+.p-hq{font-size:11px;font-weight:600;color:#888;letter-spacing:.8px;margin-bottom:16px;}
+
+.p-thin-rule{height:1px;background:#F0F0F0;margin:0 auto 14px;width:70%;}
+
+/* pledge quote */
+.p-pledge{font-size:11px;color:#555;font-style:italic;line-height:1.7;margin-bottom:16px;padding:0 8px;}
+
+/* signature */
+.p-sig-wrap{margin-bottom:16px;}
+.p-sig-label{font-size:8.5px;font-weight:700;letter-spacing:1.5px;color:#999;text-transform:uppercase;margin-bottom:6px;}
+.p-sig-img{height:50px;max-width:160px;object-fit:contain;}
+
+/* product range */
+.p-range-title{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:8px;}
+.p-range-grid{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.p-range-row{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+.p-range-item{font-family:'Montserrat',sans-serif;font-weight:900;font-size:16px;line-height:1.1;white-space:nowrap;}
+
+/* footer — brand only, no right-side box */
+.p-footer{border-top:1px solid #F0F0F0;padding-top:12px;text-align:center;}
+.p-footer-brand{font-weight:900;font-size:14px;}
+.p-footer-tag{font-size:9px;color:#AAA;font-weight:600;margin-top:3px;letter-spacing:.5px;}
+
+/* ── DOWNLOAD ── */
+.btn-download{display:block;width:calc(100% - 32px);max-width:360px;margin:14px auto 30px;padding:16px;background:linear-gradient(135deg,#1A3A8F,#E5006A);color:#fff;border:none;border-radius:14px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 5px 18px rgba(26,58,143,.28);text-align:center;letter-spacing:.3px;}
+
+.site-footer{text-align:center;padding:18px;font-size:11px;color:#AAA;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.5px;}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1C1C2E;color:#fff;font-size:13px;font-family:'Montserrat',sans-serif;font-weight:600;padding:11px 22px;border-radius:28px;box-shadow:0 6px 20px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .3s;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-week">🌍 World Allergy Week 2026</div>
+  <div class="hero-brands">
+    <div class="brand-lcz">LCZ</div>
+    <div class="brand-sep">|</div>
+    <div class="brand-mont">
+      <span class="b-lcz">LCZ</span><span class="b-dash">-</span><span class="b-mont">Mont</span>
+    </div>
+  </div>
+  <div class="hero-title">Field Force Pledge Initiative</div>
+  <div class="hero-sub">Spreading Allergy Awareness Together</div>
+</div>
+
+<div class="section">
+
+  <div class="pledge-box">
+    <div class="pledge-icon">🤝</div>
+    <div class="pledge-text">"I pledge to raise awareness about allergic disorders, support early diagnosis, and champion better allergy care for every patient."</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="form-card">
+    <h2>Your Details <span class="step-tag">Step 1</span></h2>
+    <label class="field-label">Your Name</label>
+    <input class="field-input" id="fName" placeholder="e.g. Your Name" type="text" autocomplete="name">
+    <label class="field-label">HQ / City</label>
+    <input class="field-input" id="fHq" placeholder="e.g. Delhi HQ" type="text" autocomplete="off">
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="form-card">
+    <h2>Digital Signature <span class="step-tag">Step 2</span></h2>
+    <div class="sig-outer" id="sigOuter">
+      <canvas id="sigCanvas"></canvas>
+      <div class="sig-hint" id="sigHint">✍ Draw your signature here</div>
+    </div>
+    <button class="btn-clear" onclick="clearSig()">✕ Clear &amp; Redo</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="form-card">
+    <h2>Your Selfie <span class="step-tag">Step 3</span></h2>
+    <div class="selfie-row">
+      <div class="selfie-circle" id="selfieCircle">
+        <span id="selfieEmoji">🤳</span>
+        <img id="selfieImg" src="" alt="selfie">
+      </div>
+      <label class="selfie-btn" for="photoInput">📸 Take Selfie / Upload Photo</label>
+      <input type="file" id="photoInput" accept="image/*" capture="user">
+    </div>
+  </div>
+
+  <button class="btn-generate" onclick="generatePoster()">✨ Create My Pledge Poster</button>
+
+</div>
+
+<!-- ══════════════ POSTER ══════════════ -->
+<div id="posterWrap">
+  <div class="poster-outer">
+    <div id="posterInner">
+
+      <div class="p-accent-bar"></div>
+      <div class="p-waw">🌍 World Allergy Week 2026</div>
+
+      <div class="p-brands">
+        <div class="p-lcz-word">LCZ</div>
+        <div class="p-sep">|</div>
+        <div class="p-mont-word">
+          <span class="pm-lcz">LCZ</span><span class="pm-dash">-</span><span class="pm-mont">Mont</span>
+        </div>
+      </div>
+      <div class="p-headline">Allergy Awareness Pledge</div>
+
+      <!-- Selfie: drawn via JS canvas — guaranteed no stretch -->
+      <div class="p-selfie-ring">
+        <canvas id="pSelfieCanvas" width="108" height="108"></canvas>
+      </div>
+
+      <div class="p-name" id="pName">Your Name</div>
+      <div class="p-hq" id="pHq">📍 HQ</div>
+
+      <div class="p-thin-rule"></div>
+
+      <div class="p-pledge">"I pledge to create awareness about allergic disorders and support responsible allergy management for a healthier tomorrow."</div>
+
+      <div class="p-sig-wrap" id="pSigWrap" style="display:none;">
+        <div class="p-sig-label">Signature</div>
+        <img class="p-sig-img" id="pSigImg" src="" alt="signature">
+      </div>
+
+      <div class="p-thin-rule"></div>
+
+      <div class="p-range-title">Our Complete Range</div>
+      <div class="p-range-grid">
+      <div class="p-range-row">
+        <span class="p-range-item" style="color:#9B1C2E;">LCZ</span>
+        <span class="p-range-item"><span style="color:#1A3A8F;">LCZ</span><span style="color:#999;">-</span><span style="color:#E5006A;">Mont</span></span>
+</div>
+<div class="p-range-row">
+        <span class="p-range-item"><span style="color:#6B9B00;">LCZ</span><span style="color:#8DC63F;"> Plus</span></span>
+        <span class="p-range-item"><span style="color:#CC2222;">LCZ</span><span style="color:#999;">-</span><span style="color:#00A88F;">Mont</span><span style="color:#E5006A;"> Kid</span></span>
+        <span class="p-range-item"><span style="color:#CC2222;">LCZ</span><span style="color:#999;">-</span><span style="color:#5B8C00;">Xp</span></span>
+</div>
+<div class="p-range-row">
+        <span class="p-range-item">
+    <span style="color:#6A00A8;">LC</span><span style="color:#F7941D;">FEX</span>
+    <span style="color:#6A00A8;"> 120</span>/<span style="color:#FF1F1F;">180</span>
+</span>
+
+<span class="p-range-item">
+    <span style="color:#6A00A8;">LC</span><span style="color:#F7941D;">FEX</span><span style="color:#F7941D;">-</span><span style="color:#6A00A8;">Mont</span>
+</span>
+      </div>
+
+      <!-- Footer: brand only, centred, no right-side block -->
+      <div class="p-footer">
+        <div class="p-footer-brand">
+        <div class="p-footer-tag">World Allergy Week 2026 (21/June - 27/June)</div>
+      </div>
+
+    </div><!-- /posterInner -->
+  </div>
+
+  <button class="btn-download" id="btnDownload" onclick="downloadPoster()">⬇️ Save &amp; Share My Pledge</button>
+</div>
+
+<div class="site-footer">LCZ · LCZ-Mont · Allergy Awareness Initiative</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* ══════ SIGNATURE ══════ */
+const sigOuter = document.getElementById('sigOuter');
+const sigCanvas = document.getElementById('sigCanvas');
+const sigHint   = document.getElementById('sigHint');
+const ctx       = sigCanvas.getContext('2d');
+let drawing = false, hasSig = false, strokes = [], currentStroke = [];
+
+function setupSigCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  const w   = sigOuter.clientWidth;
+  const h   = 150;
+  sigCanvas.width  = w * dpr;
+  sigCanvas.height = h * dpr;
+  sigCanvas.style.width  = w + 'px';
+  sigCanvas.style.height = h + 'px';
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(dpr, dpr);
+  applyStyle();
+  redrawStrokes();
+}
+function applyStyle() {
+  ctx.strokeStyle = '#1A3A8F'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+}
+function redrawStrokes() {
+  const dpr = window.devicePixelRatio || 1;
+  ctx.clearRect(0, 0, sigCanvas.width/dpr, sigCanvas.height/dpr);
+  applyStyle();
+  strokes.forEach(s => {
+    if (s.length < 2) return;
+    ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y);
+    for (let i=1;i<s.length;i++) ctx.lineTo(s[i].x, s[i].y);
+    ctx.stroke();
+  });
+}
+setupSigCanvas();
+window.addEventListener('resize', setupSigCanvas);
+
+function getXY(e) {
+  const r = sigCanvas.getBoundingClientRect();
+  const src = e.touches ? e.touches[0] : e;
+  return { x: src.clientX - r.left, y: src.clientY - r.top };
+}
+sigCanvas.addEventListener('mousedown', e => { drawing=true; currentStroke=[]; const p=getXY(e); currentStroke.push(p); ctx.beginPath(); ctx.moveTo(p.x,p.y); hideHint(); });
+sigCanvas.addEventListener('mousemove', e => { if(!drawing)return; const p=getXY(e); currentStroke.push(p); ctx.lineTo(p.x,p.y); ctx.stroke(); });
+sigCanvas.addEventListener('mouseup',   () => { if(drawing){strokes.push(currentStroke);currentStroke=[];drawing=false;} });
+sigCanvas.addEventListener('mouseleave',() => { if(drawing){strokes.push(currentStroke);currentStroke=[];drawing=false;} });
+sigCanvas.addEventListener('touchstart', e => { e.preventDefault(); drawing=true; currentStroke=[]; const p=getXY(e); currentStroke.push(p); ctx.beginPath(); ctx.moveTo(p.x,p.y); hideHint(); }, {passive:false});
+sigCanvas.addEventListener('touchmove',  e => { e.preventDefault(); if(!drawing)return; const p=getXY(e); currentStroke.push(p); ctx.lineTo(p.x,p.y); ctx.stroke(); }, {passive:false});
+sigCanvas.addEventListener('touchend',   e => { e.preventDefault(); if(drawing){strokes.push(currentStroke);currentStroke=[];drawing=false;} }, {passive:false});
+function hideHint(){ hasSig=true; sigHint.style.opacity='0'; }
+function clearSig(){ strokes=[];currentStroke=[];hasSig=false;drawing=false; const dpr=window.devicePixelRatio||1; ctx.clearRect(0,0,sigCanvas.width/dpr,sigCanvas.height/dpr); sigHint.style.opacity='1'; }
+
+/* ══════ SELFIE ══════ */
+let photoDataUrl = '';
+document.getElementById('photoInput').addEventListener('change', e => {
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    photoDataUrl = reader.result;
+    const img = document.getElementById('selfieImg');
+    const emoji = document.getElementById('selfieEmoji');
+    img.src = photoDataUrl; img.style.display='block'; emoji.style.display='none';
+  };
+  reader.readAsDataURL(file);
+});
+
+/* Draw selfie into poster canvas — crisp at any scale, no stretch, no blur */
+function drawSelfieCanvas(dataUrl, callback) {
+  const CSS   = 108;          /* visual size in CSS px */
+  const SCALE = 3;            /* match html2canvas scale — no upscaling blur */
+  const SIZE  = CSS * SCALE;  /* 324 actual canvas pixels */
+
+  const c  = document.getElementById('pSelfieCanvas');
+  const cx = c.getContext('2d');
+
+  /* buffer at 3x, display at CSS size */
+  c.width  = SIZE;
+  c.height = SIZE;
+  c.style.width  = CSS + 'px';
+  c.style.height = CSS + 'px';
+
+  /* placeholder circle */
+  cx.fillStyle = '#F0F0F0';
+  cx.beginPath(); cx.arc(SIZE/2, SIZE/2, SIZE/2, 0, Math.PI*2); cx.fill();
+
+  if (!dataUrl) { callback && callback(); return; }
+
+  const img = new Image();
+  img.onload = () => {
+    /* cover-crop: pick largest square from centre of photo */
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    let sx=0, sy=0, sw=iw, sh=ih;
+    if (iw > ih) { sw = ih; sx = (iw - sw) / 2; }   /* landscape: crop sides */
+    else         { sh = iw; sy = (ih - sh) / 2; }   /* portrait:  crop top/bottom */
+
+    cx.save();
+    cx.beginPath(); cx.arc(SIZE/2, SIZE/2, SIZE/2, 0, Math.PI*2); cx.clip();
+    cx.drawImage(img, sx, sy, sw, sh, 0, 0, SIZE, SIZE);
+    cx.restore();
+    callback && callback();
+  };
+  img.onerror = () => { callback && callback(); };
+  img.src = dataUrl;
+}
+
+/* ══════ GENERATE POSTER ══════ */
+function generatePoster() {
+  const name = document.getElementById('fName').value.trim();
+  const hq   = document.getElementById('fHq').value.trim();
+  if (!name) { showToast('Please enter your name ✏️'); return; }
+  if (!hq)   { showToast('Please enter your HQ / City 📍'); return; }
+
+  document.getElementById('pName').textContent = name;
+  document.getElementById('pHq').textContent   = '📍 ' + hq;
+
+  /* signature */
+  const pSigWrap = document.getElementById('pSigWrap');
+  const pSigImg  = document.getElementById('pSigImg');
+  if (hasSig && strokes.length > 0) {
+    pSigImg.src = sigCanvas.toDataURL('image/png');
+    pSigWrap.style.display = 'block';
+  } else {
+    pSigWrap.style.display = 'none';
+  }
+
+  /* draw selfie then show poster */
+  drawSelfieCanvas(photoDataUrl, () => {
+    const wrap = document.getElementById('posterWrap');
+    wrap.style.display = 'block';
+    setTimeout(() => wrap.scrollIntoView({ behavior:'smooth', block:'start' }), 80);
+  });
+}
+
+/* ══════ DOWNLOAD ══════ */
+function downloadPoster() {
+  const btn = document.getElementById('btnDownload');
+  btn.textContent = '⏳ Generating…'; btn.disabled = true;
+
+  /* redraw selfie at full res before capturing */
+  drawSelfieCanvas(photoDataUrl, () => {
+    html2canvas(document.getElementById('posterInner'), {
+      scale: 3,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#ffffff',
+      width: 360,
+      logging: false
+    }).then(canvas => {
+      const a = document.createElement('a');
+      a.download = 'LCZ_Pledge_' + Date.now() + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      btn.textContent = '✅ Saved! Share with pride 🎉';
+      btn.disabled = false;
+      setTimeout(() => { btn.textContent = '⬇️ Save & Share My Pledge'; }, 3000);
+    }).catch(() => { btn.textContent = '⬇️ Save & Share My Pledge'; btn.disabled = false; });
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
